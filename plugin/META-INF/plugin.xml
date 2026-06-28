@@ -1,0 +1,21 @@
+<idea-plugin>
+  <id>com.hebrew.androidstudio.langpack</id>
+  <name>Hebrew Language Pack — חבילת שפה עברית</name>
+  <version>253.1.0</version>
+  <vendor>Hebrew Localization</vendor>
+  <description><![CDATA[
+    Hebrew (עברית) UI language pack for Android Studio 2025.3.x (IntelliJ platform build 253).<br/>
+    Translates menus, actions, dialogs, settings and inspections into Hebrew.<br/>
+    <b>Note:</b> the IntelliJ platform does not support a right-to-left UI layout, so the
+    interface stays left-to-right; only the text is in Hebrew.
+  ]]></description>
+  <change-notes><![CDATA[Initial Hebrew localization for Android Studio 2025.3.2.]]></change-notes>
+
+  <idea-version since-build="253" until-build="253.*"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <languageBundle locale="he"/>
+  </extensions>
+</idea-plugin>
