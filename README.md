@@ -1,34 +1,79 @@
-# Android Studio בעברית 🇮🇱
+# Android Studio בעברית
 
-תרגום **מלא** של ממשק המשתמש של **Android Studio 2025.3.2** (IntelliJ build 253) לעברית —
-כל התפריטים, תתי־התפריטים, הדיאלוגים, ההגדרות והאינספקציות. כ-47,000 מחרוזות.
+חבילת שפה עברית לא רשמית עבור **Android Studio 2025.3.x** על בסיס IntelliJ Platform build `253`.
 
-## התקנה (פשוט — דרך תוסף)
-1. הורד את `hebrew-language-pack-253.jar`.
-2. ב-Android Studio: **Settings ⚙ → Plugins → ⚙ (גלגל שיניים) → Install Plugin from Disk…** ובחר את ה-jar.
-3. **Settings → Appearance & Behavior → System Settings → Language and Region → Language = Hebrew (עברית)**.
-4. **Restart IDE**.
+החבילה מתרגמת תפריטים, פעולות, חלונות, הגדרות, בדיקות, תיקונים מהירים וחלק גדול מהודעות השגיאה לעברית. היא מותקנת כתוסף רגיל בלבד, ללא שינוי קבצי ההתקנה של Android Studio.
 
-זהו — הממשק כולו בעברית. ✅
-לא דורש הרשאות מנהל, לא נוגע בקובצי ההתקנה, וניתן להסרה בקליק (Plugins → Uninstall).
+## הורדה והתקנה
 
-## בנייה מחדש של התוסף (אופציונלי, למפתחים)
+מומלץ להתקין את:
+
+`hebrew-language-pack-253-plugin.zip`
+
+אפשר גם להתקין ישירות את:
+
+`hebrew-language-pack-253.jar`
+
+שלבי התקנה:
+
+1. פתח את Android Studio.
+2. עבור אל `Settings` > `Plugins`.
+3. לחץ על גלגל השיניים.
+4. בחר `Install Plugin from Disk...`.
+5. בחר את `hebrew-language-pack-253-plugin.zip`.
+6. סגור ופתח את Android Studio מחדש, גם אם לא מוצע Restart אוטומטי.
+7. אם השפה לא הופעלה לבד: עבור אל `Settings` > `Appearance & Behavior` > `System Settings` > `Language and Region`, ובחר `Hebrew`.
+
+## מה כלול
+
+- קבצי תרגום עבור Android Studio / IntelliJ build `253`.
+- כיסוי מורחב לתפריטי `File`, `Edit`, `View`, `Navigate`, `Code`, `Refactor`, `Build`, `Run`, `Tools`, `VCS`, `Window`, `Help`.
+- תרגום נוסף לפעולות Android Studio שמוגדרות בקבצי plugin XML פנימיים.
+- תיקונים לשורות תרגום שהיו דבוקות או פגומות.
+- תרגום משופר להודעות שגיאה, בדיקות, quick fixes ותפריטי Android.
+
+## מגבלות ידועות
+
+- זהו תוסף שפה, ולכן הוא מתרגם טקסט בלבד. הוא לא משנה את כיוון ממשק Android Studio ל-RTL מלא.
+- שמות טכנולוגיה ומוצרים כמו `Gradle`, `Kotlin`, `Git`, `XML`, `Firebase`, `Logcat` נשארים בדרך כלל באנגלית.
+- חלק קטן מהטקסטים ב-Android Studio קשיחים בקוד או נטענים ממנגנונים שלא תמיד ניתנים לדריסה דרך תוסף שפה.
+
+## בנייה מחדש
+
+דרישות:
+
+- Windows PowerShell
+- Java/Android Studio אינם נדרשים לבנייה הפשוטה של ה-JAR
+
+הרצה:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File build-plugin.ps1
+powershell -ExecutionPolicy Bypass -File .\build-plugin.ps1
 ```
-בונה מחדש את ה-jar מתוך `localization/he` + `plugin/META-INF/plugin.xml`.
+
+הפקודה יוצרת מחדש את:
+
+- `hebrew-language-pack-253.jar`
+- `hebrew-language-pack-253-plugin.zip`
 
 ## מבנה הפרויקט
-```
-hebrew-language-pack-253.jar    התוסף המוכן להתקנה
-localization/he/                354 קובצי התרגום (escaped \uXXXX)
-plugin/META-INF/plugin.xml      מקור התוסף
-build-plugin.ps1                בניית ה-jar מחדש מהמקורות
+
+```text
+localization/he/                         קבצי התרגום
+plugin/META-INF/plugin.xml               הגדרת התוסף
+build-plugin.ps1                         בניית JAR מתוך המקורות
+hebrew-language-pack-253.jar             JAR מוכן להתקנה
+hebrew-language-pack-253-plugin.zip      ZIP מוכן להתקנה דרך Install Plugin from Disk
 ```
 
-## הערות
-- **אין תמיכת RTL** — הטקסט בעברית, אך פריסת הממשק נשארת משמאל-לימין (מגבלת פלטפורמת IntelliJ).
-- מותאם ל-build 253 (Android Studio 2025.3.2). בעדכון גרסה גדול ייתכן שיידרש לעדכן את `until-build` ב-`plugin.xml` ולבנות מחדש.
+## הסרה
+
+ב-Android Studio:
+
+`Settings` > `Plugins` > בחר את התוסף > `Uninstall`
+
+לאחר מכן סגור ופתח את Android Studio.
 
 ## כתב ויתור
-המחרוזות המקוריות שייכות ל-JetBrains / Google. פרויקט קהילתי לא-רשמי, ללא קשר רשמי אליהם. השימוש על אחריותך בלבד.
+
+הפרויקט קהילתי ולא רשמי. Android Studio, IntelliJ, JetBrains ו-Google הם סימנים/מוצרים של בעליהם. השימוש על אחריות המשתמש בלבד.
